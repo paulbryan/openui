@@ -1,10 +1,11 @@
 import { additionalRules, examples as defaultExamples } from "@openuidev/intelligent-ui-library";
-import { generateSystemPrompt } from "@openuidev/lang-core";
+import { generateSystemPrompt, type LibrarySpec } from "@openuidev/lang-core";
 import spec from "../generated/spec.json";
 import { amenities, guestRatings } from "./trivago";
 
 // Gateway expects prompt options beside the library, not inside chatLibrary.
-const { promptOptions, ...library } = spec;
+const { promptOptions, ...specLibrary } = spec;
+const library = specLibrary as unknown as LibrarySpec;
 
 const addDays = (date: string, days: number) =>
   new Date(Date.parse(date) + days * 86_400_000).toISOString().slice(0, 10);

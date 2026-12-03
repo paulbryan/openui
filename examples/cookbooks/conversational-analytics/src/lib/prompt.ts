@@ -1,5 +1,5 @@
 import { additionalRules, examples } from "@openuidev/intelligent-ui-library";
-import { generateSystemPrompt } from "@openuidev/lang-core";
+import { generateSystemPrompt, type LibrarySpec } from "@openuidev/lang-core";
 import spec from "../generated/spec.json";
 import { promptOptions } from "../library";
 import { race, type Driver } from "./f1-data";
@@ -14,7 +14,8 @@ followUps = Col([Button("Compare their final ten laps", @ToAssistant("Compare th
 
 // The generated spec also carries promptOptions. Cloud rejects them inside chatLibrary,
 // so the library goes without them and the options are passed beside it below.
-const { promptOptions: _specPromptOptions, ...library } = spec;
+const { promptOptions: _specPromptOptions, ...specLibrary } = spec;
+const library = specLibrary as unknown as LibrarySpec;
 export function analyticsPrompt(drivers: Driver[]) {
   return generateSystemPrompt({
     cloud: true,

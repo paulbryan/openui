@@ -1,12 +1,17 @@
 import spec from "@/generated/spec.json";
-import { generateSystemPrompt } from "@openuidev/lang-core";
+import {
+  generateSystemPrompt,
+  type LibraryJSONSchema,
+  type LibrarySpec,
+} from "@openuidev/lang-core";
 import { OpenUIClient } from "@openuidev/server";
 import OpenAI from "openai";
 import type { ChatCompletionMessageParam } from "openai/resources/chat/completions";
 
 export const runtime = "nodejs";
 
-const { promptOptions, ...library } = spec;
+const { promptOptions, ...specLibrary } = spec;
+const library = specLibrary as unknown as LibrarySpec & { schema: LibraryJSONSchema };
 
 // Reads THESYS_API_KEY when a request needs it.
 const openui = new OpenUIClient();

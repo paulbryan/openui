@@ -1,5 +1,5 @@
 import { additionalRules, examples } from "@openuidev/intelligent-ui-library";
-import { generateSystemPrompt } from "@openuidev/lang-core";
+import { generateSystemPrompt, type LibrarySpec } from "@openuidev/lang-core";
 import spec from "../generated/spec.json";
 import { promptOptions } from "../library";
 import type { Document } from "./documents";
@@ -27,7 +27,8 @@ sources = Col([Title("Sources", "sm"), Card([Quote("Revenue was $10.0 billion, $
 
 // The generated spec also carries promptOptions. Cloud rejects them inside chatLibrary,
 // so the library goes without them and the options are passed beside it below.
-const { promptOptions: _specPromptOptions, ...library } = spec;
+const { promptOptions: _specPromptOptions, ...specLibrary } = spec;
+const library = specLibrary as unknown as LibrarySpec;
 export function comparisonPrompt(documents: Document[]) {
   return generateSystemPrompt({
     cloud: true,
