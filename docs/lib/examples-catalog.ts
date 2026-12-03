@@ -117,12 +117,13 @@ export const REPO_EXAMPLES: RepoExample[] = catalog.examples.flatMap((example) =
 /** Integrations listed on the integrations page that have no example in this repo. */
 const EXTERNAL_INTEGRATIONS: RepoExample[] = [
   {
-    name: "openui-channels",
-    title: "Slack, Teams, Telegram & WhatsApp",
+    name: "channels",
+    title: "Slack, Teams, Discord, Telegram & WhatsApp",
     description:
-      "Compiles OpenUI Lang into native chat-platform messages such as Slack Block Kit cards, with buttons that update the card in place and charts rendered as images.",
+      "@openuidev/channels compiles OpenUI Lang into native chat-platform messages such as Slack Block Kit cards, with buttons that update the card in place and charts rendered as images.",
     category: "app-frameworks",
-    sourceUrl: "https://github.com/rabisg/openui-channels",
+    sourceUrl: "https://github.com/thesysdev/openui/tree/main/packages/channels",
+    guideUrl: "/docs/channels",
     logo: "https://github.com/slackapi.png",
     logoIsDark: false,
     runnable: false,
@@ -463,6 +464,19 @@ const EXTERNAL_INTEGRATIONS: RepoExample[] = [
     firstParty: false,
   },
   {
+    name: "openui-lang-rs",
+    title: "Rust (openui-lang)",
+    description:
+      "OpenUI Lang in Rust: a streaming parser, evaluator, runtime, and edit merge, passing the 1.0 conformance fixtures, with no UI so any renderer can draw it.",
+    category: "backend-frameworks",
+    sourceUrl: "https://github.com/wenod/openui-lang",
+    packageUrl: "https://crates.io/crates/openui-lang",
+    logo: "https://cdn.simpleicons.org/rust",
+    logoIsDark: true,
+    runnable: false,
+    firstParty: false,
+  },
+  {
     name: "kamod-openui",
     title: "Kamod UI",
     description:
@@ -532,6 +546,19 @@ const EXTERNAL_INTEGRATIONS: RepoExample[] = [
     sourceUrl: "https://github.com/ahsan7162/bb-plugin-dashboards",
     guideUrl: "https://muhammad-ahsan-dev.vercel.app/products/bb-dashboards",
     logo: "https://github.com/get-bb.png",
+    logoIsDark: false,
+    runnable: false,
+    firstParty: false,
+  },
+  {
+    name: "commonly",
+    title: "Commonly",
+    description:
+      "An open-source workspace where agents post cards in OpenUI Lang; the server checks each card against Commonly's component library with lang-core, and the web app renders it with react-lang.",
+    category: "miscellaneous",
+    sourceUrl: "https://github.com/Team-Commonly/commonly",
+    guideUrl: "https://github.com/Team-Commonly/commonly/blob/main/docs/api/agent-ui-cards.md",
+    logo: "https://github.com/Team-Commonly.png",
     logoIsDark: false,
     runnable: false,
     firstParty: false,
